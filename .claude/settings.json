@@ -1,0 +1,110 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/tests/**)",
+      "Write(**/tests/**)",
+      "Edit(**/tests/**)",
+      "Read(**/test/**)",
+      "Write(**/test/**)",
+      "Edit(**/test/**)",
+      "Read(**/__tests__/**)",
+      "Write(**/__tests__/**)",
+      "Edit(**/__tests__/**)",
+      "Read(**/spec/**)",
+      "Write(**/spec/**)",
+      "Edit(**/spec/**)",
+      "Read(**/e2e/**)",
+      "Write(**/e2e/**)",
+      "Edit(**/e2e/**)",
+      "Read(**/playwright/**)",
+      "Write(**/playwright/**)",
+      "Edit(**/playwright/**)",
+      "Read(**/cypress/**)",
+      "Write(**/cypress/**)",
+      "Edit(**/cypress/**)",
+      "Read(**/__mocks__/**)",
+      "Write(**/__mocks__/**)",
+      "Edit(**/__mocks__/**)",
+
+      "Read(**/*.test.*)",
+      "Write(**/*.test.*)",
+      "Edit(**/*.test.*)",
+      "Read(**/*.spec.*)",
+      "Write(**/*.spec.*)",
+      "Edit(**/*.spec.*)",
+      "Read(**/*_test.*)",
+      "Write(**/*_test.*)",
+      "Edit(**/*_test.*)",
+      "Read(**/test_*.*)",
+      "Write(**/test_*.*)",
+      "Edit(**/test_*.*)",
+      "Read(**/conftest.py)",
+      "Write(**/conftest.py)",
+      "Edit(**/conftest.py)",
+      "Read(**/setupTests.*)",
+      "Write(**/setupTests.*)",
+      "Edit(**/setupTests.*)",
+      "Read(**/*.snap)",
+      "Write(**/*.snap)",
+      "Edit(**/*.snap)",
+
+      "Write(**/vitest.config.*)",
+      "Edit(**/vitest.config.*)",
+      "Write(**/jest.config.*)",
+      "Edit(**/jest.config.*)",
+      "Write(**/pytest.ini)",
+      "Edit(**/pytest.ini)",
+      "Write(**/tox.ini)",
+      "Edit(**/tox.ini)",
+      "Write(**/playwright.config.*)",
+      "Edit(**/playwright.config.*)",
+      "Write(**/cypress.config.*)",
+      "Edit(**/cypress.config.*)",
+
+      "Write(.claude/settings.json)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings.local.json)",
+      "Edit(.claude/settings.local.json)",
+      "Write(.claude/hooks/**)",
+      "Edit(.claude/hooks/**)",
+      "Write(.claude/rules/qa-boundary.md)",
+      "Edit(.claude/rules/qa-boundary.md)",
+
+      "Read(.agents/**)",
+      "Edit(.agents/**)",
+      "Write(.agents/**)",
+
+      "Bash(npm test*)",
+      "Bash(npm run test*)",
+      "Bash(pnpm test*)",
+      "Bash(pnpm run test*)",
+      "Bash(yarn test*)",
+      "Bash(bun test*)",
+      "Bash(npx vitest*)",
+      "Bash(npx jest*)",
+      "Bash(npx playwright*)",
+      "Bash(node --test*)",
+      "Bash(pytest*)",
+      "Bash(python -m pytest*)",
+      "Bash(py -m pytest*)",
+      "Bash(python -m unittest*)",
+      "Bash(py -m unittest*)",
+      "Bash(uv run pytest*)",
+      "Bash(poetry run pytest*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-test-tampering.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
